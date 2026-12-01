@@ -1,11 +1,12 @@
 import abc
+from abc import abstractmethod
 
 
 class Operator(abc.ABC):
-    Symbol: str = ""
+    symbol: str = ""
     precedence: int = 0
     from_right: bool = False
-    
+    @abstractmethod
     def calculate(self):
         pass
 

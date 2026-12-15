@@ -1,3 +1,4 @@
+import validator
 from parser import Parser
 from BinaryOperators import ALL as BINARY_OPERATORS
 
@@ -5,13 +6,13 @@ class Calculator:
     def __init__(self):
         self.operators = {cls.symbol: cls() for cls in BINARY_OPERATORS}
     def main(self) -> None:
-
+        calc_validator = validator.Validator(self.operators)
         while True:
             parser = Parser(self.operators)
             exp = input("Enter expression: ")
             try:
                 parsed_exp = parser.parse(exp)
-                #todo add validate function from a new validator class
+                calc_validator.validate(parsed_exp)
                 result = self.calculate_exp(parsed_exp)
                 print(f"{exp} = {result}")
             except Exception as e:

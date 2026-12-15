@@ -1,5 +1,4 @@
 class Parser:
-    # dict of operators to their corresponding classes
     def __init__(self, operators: dict):
         self.operators = operators
 
@@ -10,7 +9,7 @@ class Parser:
         :return: A list containing the parsed numbers and operators.
         """
         exp = "".join(exp.split())
-        self._check_charcters(exp)
+        self._check_characters(exp)
         return self._tokenize(exp)
 
     def _tokenize(self, exp: str) -> list:
@@ -25,14 +24,9 @@ class Parser:
             if exp[i].isdigit():
                 num, i = self._build_number(exp, i)
                 parsed_exp.append(num)
-            elif exp[i] in self.operators or exp[i] in ["(", ")"]:
-                #todo add check for unary operators that can come after another op
-                if parsed_exp and parsed_exp[-1] in self.operators and exp[i] in self.operators:
-                    raise ValueError(f"Invalid expression: two operators in a row '{parsed_exp[-1]}' and '{exp[i]}'")
+            else:
                 parsed_exp.append(exp[i])
                 i += 1
-            else:
-                raise ValueError(f"Invalid character '{exp[i]}' in expression.")
         return parsed_exp
 
     def _build_number(self, exp: str, i: int) -> tuple:
@@ -47,9 +41,9 @@ class Parser:
             i += 1
         return int(num), i
 
-    def _check_charcters(self, exp: str):
+    def _check_characters(self, exp: str):
         """
-        Checks if the expression contains only valid characters (digits and operators).
+        Checks if the expression contains only valid characters (digits and operators and parentheses).
         :param exp: expression to check
         :return: None
         """

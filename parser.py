@@ -3,7 +3,6 @@ class Parser:
     def __init__(self, operators: dict):
         self.operators = operators
 
-    #todo split into multiple functions for better readability
     def parse(self, exp: str) -> list:
         """
         Parses the expression into a list of numbers and operators.
@@ -17,8 +16,8 @@ class Parser:
     def _tokenize(self, exp: str) -> list:
         """
         Tokenizes the expression into a list of numbers and operators.
-        :param exp:
-        :return:
+        :param exp: The expression to tokenize.
+        :return: A list containing the tokenized numbers and operators.
         """
         parsed_exp = []
         i = 0
@@ -58,17 +57,3 @@ class Parser:
             if not char.isdigit() and char not in self.operators and char not in ["(", ")"]:
                 raise ValueError(f"Invalid character '{char}' in expression.")
 
-    def validate_expression(self, exp: str) -> bool:
-        """
-        Validates the expression to ensure it contains only valid characters (digits and operators).
-        :param exp: expression to validate
-        :return: if the expression is valid or not
-        """
-        if not exp:
-            raise ValueError("Expression cannot be empty.")
-        i = 0
-        while i < len(exp):
-            if not exp[i].isdigit() and exp[i] not in self.operators and exp[i] not in ["(", ")"]:
-                raise ValueError(f"Invalid character '{exp[i]}' in expression.")
-            i += 1
-        return True

@@ -1,0 +1,88 @@
+from parser import Parser
+from BinaryOperators import ALL as BINARY_OPERATORS
+
+class Calculator:
+    def __init__(self):
+        self.operators = {cls.symbol: cls() for cls in BINARY_OPERATORS}
+    def main(self) -> None:
+
+        while True:
+            parser = Parser(self.operators)
+            exp = input("Enter expression: ")
+            try:
+                parsed_exp = parser.parse(exp)
+                #todo add validate function from a new validator class
+                result = self.calculate_exp(parsed_exp)
+                print(f"{exp} = {result}")
+            except Exception as e:
+                print(f"Error: {e}")
+                continue
+
+            except ValueError as e:
+                print(f"Error: {e}")
+
+
+    def _handle_close_paren(self, values, ops):
+        """
+
+        :param self:
+        :param values:
+        :param ops:
+        :return:
+        """
+        while ops and ops[-1] != "(":
+            self._apply_top(values, ops)
+        ops.pop()
+
+    def _handle_operator(self, op, values, ops):
+        """
+        handles the operator by applying the top operator in the stack
+        if it has higher or equal precedence than the current operator,
+        and then pushing the current operator onto the stack.
+        :param op: operator
+        :param values: current values stack
+        :param ops: current operators stack
+        :return:
+        """
+        op_obj = self.operators[op]
+        while ops and ((ops[-1].precedence > op_obj.precedence or
+                        (ops[-1].precedence == op_obj.precedence and not op_obj.from_right))):
+            self._apply_top(values, ops)
+        ops.append(op_obj)
+
+    def _apply_top(self, values, ops):
+        """
+        applies the top operator in the stack to the top two values.
+        :param values:
+        :param ops:
+        :return:
+        """
+        right = values.pop()
+        left = values.pop()
+        op = ops.pop()
+        values.append(op.calculate(left, right))
+
+    def calculate_exp(self, exp: list) -> int:
+        """
+        calculates the result of the expression
+        by applying the operators to the values in the correct order.
+        :param exp:
+        :return:
+        """
+        values, ops = [], []
+        i = 0
+        while i < len(exp):
+            token = exp[i]
+            if isinstance(token, int):
+                values.append(token)
+            else:
+                self._handle_operator(token, values, ops)
+            i += 1
+        while ops:
+            self._apply_top(values, ops)
+        return values[0]
+
+
+if __name__ == "__main__":
+    calculator = Calculator()
+    calculator.main()

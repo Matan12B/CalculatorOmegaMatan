@@ -63,3 +63,10 @@ class Min(BinaryOperator):
 
     def calculate(self, left, right):
         return left if left < right else right
+
+class Average(BinaryOperator):
+    symbol: str = "@"
+    precedence: int = 5
+
+    def calculate(self, left, right):
+        return (left + right) / 2

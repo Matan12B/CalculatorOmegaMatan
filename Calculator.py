@@ -45,8 +45,9 @@ class Calculator:
         :return:
         """
         op_obj = self.operators[op]
-        while ops and ((ops[-1].precedence > op_obj.precedence or
-                        (ops[-1].precedence == op_obj.precedence and not op_obj.from_right))):
+        while ops and ops[-1] != "(" and ((ops[-1].precedence > op_obj.precedence or
+                                          (ops[-1].precedence == op_obj.precedence and not
+                                          op_obj.from_right))):
             self._apply_top(values, ops)
         ops.append(op_obj)
 
@@ -75,6 +76,10 @@ class Calculator:
             token = exp[i]
             if isinstance(token, int):
                 values.append(token)
+            elif token == "(":
+                ops.append(token)
+            elif token == ")":
+                self._handle_close_paren(values, ops)
             else:
                 self._handle_operator(token, values, ops)
             i += 1

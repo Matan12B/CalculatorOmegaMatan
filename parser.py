@@ -21,7 +21,7 @@ class Parser:
                 parsed_exp.append(int(num))
             elif exp[i] in self.operators or exp[i] in ["(", ")"]:
                 #todo add check for unary operators that can come after another op
-                if parsed_exp[-1] in self.operators and exp[i] in self.operators:
+                if parsed_exp and parsed_exp[-1] in self.operators and exp[i] in self.operators:
                     raise ValueError(f"Invalid expression: two operators in a row '{parsed_exp[-1]}' and '{exp[i]}'")
                 parsed_exp.append(exp[i])
                 i += 1

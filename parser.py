@@ -34,12 +34,16 @@ class Parser:
         Builds a number from the expression starting at index i.
         :param exp: The expression to parse.
         :param i: The starting index.
-        :return: A tuple containing the number and the new index."""
+        :return: A tuple containing the number (float or int) and the new index."""
         num = ""
-        while i < len(exp) and exp[i].isdigit():
+        dot = False
+        while i < len(exp) and (exp[i].isdigit() or exp[i] == "."):
+            if exp[i] == ".":
+                dot = True
             num += exp[i]
             i += 1
-        return int(num), i
+        ret = float(num) if dot else int(num)
+        return ret, i
 
     def _check_characters(self, exp: str):
         """
@@ -48,6 +52,6 @@ class Parser:
         :return: None
         """
         for char in exp:
-            if not char.isdigit() and char not in self.operators and char not in ["(", ")"]:
+            if not char.isdigit() and char not in self.operators and char not in ["(", ")"] and not char == ".":
                 raise ValueError(f"Invalid character '{char}' in expression.")
 

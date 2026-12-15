@@ -63,7 +63,7 @@ class Calculator:
         op = ops.pop()
         values.append(op.calculate(left, right))
 
-    def calculate_exp(self, exp: list) -> int:
+    def calculate_exp(self, exp: list) -> float:
         """
         calculates the result of the expression
         by applying the operators to the values in the correct order.
@@ -74,7 +74,7 @@ class Calculator:
         i = 0
         while i < len(exp):
             token = exp[i]
-            if isinstance(token, int):
+            if isinstance(token, (int, float)):
                 values.append(token)
             elif token == "(":
                 ops.append(token)

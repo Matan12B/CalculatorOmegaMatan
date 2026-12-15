@@ -11,9 +11,7 @@ class Calculator:
             exp = input("Enter expression: ")
             try:
                 parsed_exp = parser.parse(exp)
-                if not parser.validate_expression(parsed_exp):
-                    print("Invalid expression")
-                    continue
+                #todo add validate function from a new validator class
                 result = self.calculate_exp(parsed_exp)
                 print(f"{exp} = {result}")
             except Exception as e:

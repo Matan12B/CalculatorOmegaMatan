@@ -1,0 +1,50 @@
+from exceptions import ParenthesesError, MissingOperandError
+
+
+class Validator:
+    """Validates mathematical expressions for syntax and character correctness."""
+
+    def __init__(self, operators: dict):
+        self.operators = operators
+
+    def validate(self, expression: list):
+        """Validates the expression for syntax and character correctness."""
+        self._validate_logical_structure(expression)
+
+    def _validate_logical_structure(self, expression: list):
+        """
+        validates the expression for syntax and logic correctness.
+        :param expression: list of tokens (numbers, operators, parentheses)
+        :return: True if the expression is valid, raises an exception otherwise.
+        """
+        operand_next = True # Expecting an operand first
+        depth = 0 # Track parentheses depth
+        for token in expression:
+            if isinstance(token, (int, float)):
+                if not operand_next:
+                    raise MissingOperandError("Unexpected number found.")
+                operand_next = False
+            elif token == '(':
+                if not operand_next:
+                    raise MissingOperandError("Unexpected '(' found.")
+                depth += 1
+                operand_next = True
+            elif token == ')':
+                if operand_next:
+                    raise MissingOperandError("Unexpected ')' found.")
+                depth -= 1
+                if depth < 0:
+                    raise ParenthesesError("Unmatched closing parenthesis found.")
+                operand_next = False
+
+            elif token in self.operators:
+                if operand_next:
+                    raise MissingOperandError(f"Unexpected operator '{token}' found.")
+                operand_next = True
+            else:
+                #todo check if this is necessary, since the parser should have already filtered invalid characters
+                raise ValueError(f"Invalid token '{token}' found in expression.")
+        if operand_next:
+            raise MissingOperandError("Expression is incomplete.")
+        if depth != 0:
+            raise ParenthesesError("Unmatched opening parenthesis found.")

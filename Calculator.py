@@ -11,7 +11,7 @@ class Calculator:
             exp = input("Enter expression: ")
             try:
                 parsed_exp = parser.parse(exp)
-                if not parser.validate_expression(exp):
+                if not parser.validate_expression(parsed_exp):
                     print("Invalid expression")
                     continue
                 result = self.calculate_exp(parsed_exp)

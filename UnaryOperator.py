@@ -1,11 +1,10 @@
 from abc import abstractmethod
-
 from Operator import Operator
 
 
 class UnaryOperator(Operator):
-    # left: false, right: true
-    position: bool
+    is_prefix: bool
+
     @abstractmethod
     def calculate(self, operand: int) -> int:
         pass

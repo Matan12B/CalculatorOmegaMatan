@@ -1,3 +1,6 @@
+from exceptions import InvalidNumberError, InvalidCharacterError
+
+
 class Parser:
     def __init__(self, operators: dict):
         self.operators = operators
@@ -21,7 +24,7 @@ class Parser:
         parsed_exp = []
         i = 0
         while i < len(exp):
-            if exp[i].isdigit():
+            if exp[i].isdigit() or exp[i] == ".":
                 num, i = self._build_number(exp, i)
                 parsed_exp.append(num)
             else:
@@ -36,13 +39,12 @@ class Parser:
         :param i: The starting index.
         :return: A tuple containing the number (float or int) and the new index."""
         num = ""
-        dot = False
         while i < len(exp) and (exp[i].isdigit() or exp[i] == "."):
-            if exp[i] == ".":
-                dot = True
             num += exp[i]
             i += 1
-        ret = float(num) if dot else int(num)
+        if num.count(".") > 1 or num == ".":
+            raise InvalidNumberError(f"invalid number '{num}'")
+        ret = float(num) if "." in num else int(num)
         return ret, i
 
     def _check_characters(self, exp: str):
@@ -53,5 +55,5 @@ class Parser:
         """
         for char in exp:
             if not char.isdigit() and char not in self.operators and char not in ["(", ")"] and not char == ".":
-                raise ValueError(f"Invalid character '{char}' in expression.")
+                raise InvalidCharacterError(char)
 

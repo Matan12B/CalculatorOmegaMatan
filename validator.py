@@ -1,5 +1,5 @@
 from exceptions import ParenthesesError, MissingOperandError
-
+from UnaryOperator import UnaryOperator
 
 class Validator:
     """Validates mathematical expressions for syntax and character correctness."""
@@ -38,9 +38,19 @@ class Validator:
                 operand_next = False
 
             elif token in self.operators:
-                if operand_next:
-                    raise MissingOperandError(f"Unexpected operator '{token}' found.")
-                operand_next = True
+                op = self.operators[token]
+                if isinstance(op, UnaryOperator) and op.is_prefix:
+                    if not operand_next:
+                        raise MissingOperandError(f"Unexpected unary prefix operator '{token}' found.")
+                elif isinstance(op, UnaryOperator):
+                    if operand_next:
+                        raise MissingOperandError(f"Unexpected unary postfix operator '{token}' found.")
+
+                #binary operator
+                else:
+                    if operand_next:
+                        raise MissingOperandError(f"Unexpected binary operator '{token}' found.")
+                    operand_next = True
             else:
                 #todo check if this is necessary, since the parser should have already filtered invalid characters
                 raise ValueError(f"Invalid token '{token}' found in expression.")

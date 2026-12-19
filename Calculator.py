@@ -53,10 +53,12 @@ class Calculator:
         :return:
         """
         op_obj = self.operators[op]
-        while ops and ops[-1] != "(" and ((ops[-1].precedence > op_obj.precedence or
-                                          (ops[-1].precedence == op_obj.precedence and not
-                                          op_obj.from_right))):
-            self._apply_top(values, ops)
+        is_prefix = isinstance(op_obj, UnaryOperator) and op_obj.is_prefix
+        if not is_prefix:
+            while ops and ops[-1] != "(" and ((ops[-1].precedence > op_obj.precedence or
+                                              (ops[-1].precedence == op_obj.precedence and not
+                                              op_obj.from_right))):
+                self._apply_top(values, ops)
         ops.append(op_obj)
 
     def _apply_top(self, values, ops):

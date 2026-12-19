@@ -1,5 +1,5 @@
 from UnaryOperators.Operators import (
-    Factorial, Tilde
+    Factorial, Tilde, SignMinus, UnaryMinus
 )
 
-ALL = [Factorial, Tilde]
+ALL = [Factorial, Tilde, SignMinus, UnaryMinus]

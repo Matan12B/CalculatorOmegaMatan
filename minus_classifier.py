@@ -1,6 +1,6 @@
 from UnaryOperator import UnaryOperator
-
-
+from UnaryOperators import SignMinus, UnaryMinus
+from BinaryOperators import Subtraction
 class MinusClassifier:
     def __init__(self, operators):
         self.operators = operators
@@ -13,7 +13,7 @@ class MinusClassifier:
         """
         return_list = []
         for token in expression:
-            if token == "-":
+            if token == Subtraction.symbol:
                 prev = return_list[-1] if return_list else None
                 token = self._classify_minus(prev)
             return_list.append(token)
@@ -25,12 +25,12 @@ class MinusClassifier:
         :param prev_token: previous token
         :return: the current minus type
         """
-        if prev_token in (None, "(", "u-"):
-            return "u-"
+        if prev_token in (None, "(", UnaryMinus.symbol):
+            return UnaryMinus.symbol
         elif self._ends_operand(prev_token):
-            return "-"
+            return Subtraction.symbol
         else:
-            return "s-"
+            return SignMinus.symbol
 
     def _ends_operand(self, prev_token):
         """

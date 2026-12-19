@@ -1,6 +1,7 @@
 from exceptions import ParenthesesError, MissingOperandError
 from UnaryOperator import UnaryOperator
 
+
 class Validator:
     """Validates mathematical expressions for syntax and character correctness."""
 
@@ -19,6 +20,7 @@ class Validator:
         """
         operand_next = True # Expecting an operand first
         depth = 0 # Track parentheses depth
+        prev_token = None
         for token in expression:
             if isinstance(token, (int, float)):
                 if not operand_next:
@@ -39,21 +41,23 @@ class Validator:
 
             elif token in self.operators:
                 op = self.operators[token]
-                if isinstance(op, UnaryOperator) and op.is_prefix:
+                if isinstance(op, UnaryOperator) and not op.can_repeat and prev_token == token:
+                    raise MissingOperandError(f"Unexpected repeated unary operator '{token}' found.")
+
+                elif isinstance(op, UnaryOperator) and op.is_prefix:
                     if not operand_next:
                         raise MissingOperandError(f"Unexpected unary prefix operator '{token}' found.")
+
                 elif isinstance(op, UnaryOperator):
                     if operand_next:
                         raise MissingOperandError(f"Unexpected unary postfix operator '{token}' found.")
-
                 #binary operator
                 else:
                     if operand_next:
                         raise MissingOperandError(f"Unexpected binary operator '{token}' found.")
                     operand_next = True
-            else:
-                #todo check if this is necessary, since the parser should have already filtered invalid characters
-                raise ValueError(f"Invalid token '{token}' found in expression.")
+            prev_token = token
+
         if operand_next:
             raise MissingOperandError("Expression is incomplete.")
         if depth != 0:

@@ -3,12 +3,15 @@ from UnaryOperator import UnaryOperator
 from parser import Parser
 from BinaryOperators import ALL as BINARY_OPERATORS
 from UnaryOperators import ALL as UNARY_OPERATORS
+from minus_classifier import MinusClassifier
+
 
 class Calculator:
     def __init__(self):
         self.operators = {cls.symbol: cls() for cls in BINARY_OPERATORS + UNARY_OPERATORS}
         self.calc_validator = validator.Validator(self.operators)
         self.parser = Parser(self.operators)
+        self.minus_classifier = MinusClassifier(self.operators)
 
     def main(self) -> None:
         while True:

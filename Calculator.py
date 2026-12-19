@@ -1,18 +1,21 @@
 import validator
+from UnaryOperator import UnaryOperator
 from parser import Parser
 from BinaryOperators import ALL as BINARY_OPERATORS
+from UnaryOperators import ALL as UNARY_OPERATORS
 
 class Calculator:
     def __init__(self):
-        self.operators = {cls.symbol: cls() for cls in BINARY_OPERATORS}
+        self.operators = {cls.symbol: cls() for cls in BINARY_OPERATORS + UNARY_OPERATORS}
+        self.calc_validator = validator.Validator(self.operators)
+        self.parser = Parser(self.operators)
+
     def main(self) -> None:
-        calc_validator = validator.Validator(self.operators)
         while True:
-            parser = Parser(self.operators)
             exp = input("Enter expression: ")
             try:
-                parsed_exp = parser.parse(exp)
-                calc_validator.validate(parsed_exp)
+                parsed_exp = self.parser.parse(exp)
+                self.calc_validator.validate(parsed_exp)
                 result = self.calculate_exp(parsed_exp)
                 print(f"{exp} = {result}")
             except Exception as e:
@@ -59,10 +62,14 @@ class Calculator:
         :param ops:
         :return:
         """
-        right = values.pop()
-        left = values.pop()
-        op = ops.pop()
-        values.append(op.calculate(left, right))
+        if isinstance(ops[-1], UnaryOperator):
+            operand = values.pop()
+            values.append(ops.pop().calculate(operand))
+        else:
+            right = values.pop()
+            left = values.pop()
+            op = ops.pop()
+            values.append(op.calculate(left, right))
 
     def calculate_exp(self, exp: list) -> float:
         """

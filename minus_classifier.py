@@ -1,0 +1,48 @@
+from UnaryOperator import UnaryOperator
+from UnaryOperators import SignMinus, UnaryMinus
+from BinaryOperators import Subtraction
+
+
+class MinusClassifier:
+    def __init__(self, operators):
+        self.operators = operators
+
+    def classify(self, expression: list) -> list:
+        """
+        return new expression with minus types in (-, u-, s-)
+        :param expression: tokenized math expression
+        :return: expression with updated minus types
+        """
+        return_list = []
+        for token in expression:
+            if token == Subtraction.symbol:
+                prev = return_list[-1] if return_list else None
+                token = self._classify_minus(prev)
+            return_list.append(token)
+        return return_list
+
+    def _classify_minus(self, prev_token):
+        """
+        return new minus type if minus type is in (-, u-, s-)
+        :param prev_token: previous token
+        :return: the current minus type
+        """
+        if prev_token in (None, "(", UnaryMinus.symbol):
+            return UnaryMinus.symbol
+        elif self._ends_operand(prev_token):
+            return Subtraction.symbol
+        else:
+            return SignMinus.symbol
+
+    def _ends_operand(self, prev_token):
+        """
+        Checks if the token ends an operand, meaning a minus after it is subtraction.
+        :param prev_token: previous token
+        :return: True if the token ends an operand, False otherwise.
+        """
+        if isinstance(prev_token, (int, float)) or prev_token == ")":
+            return True
+        operator = self.operators.get(prev_token)
+        return isinstance(operator, UnaryOperator) and not operator.is_prefix
+
+

@@ -3,18 +3,22 @@ from UnaryOperator import UnaryOperator
 from parser import Parser
 from BinaryOperators import ALL as BINARY_OPERATORS
 from UnaryOperators import ALL as UNARY_OPERATORS
+from minus_classifier import MinusClassifier
+
 
 class Calculator:
     def __init__(self):
         self.operators = {cls.symbol: cls() for cls in BINARY_OPERATORS + UNARY_OPERATORS}
         self.calc_validator = validator.Validator(self.operators)
         self.parser = Parser(self.operators)
+        self.minus_classifier = MinusClassifier(self.operators)
 
     def main(self) -> None:
         while True:
             exp = input("Enter expression: ")
             try:
                 parsed_exp = self.parser.parse(exp)
+                parsed_exp = self.minus_classifier.classify(parsed_exp)
                 self.calc_validator.validate(parsed_exp)
                 result = self.calculate_exp(parsed_exp)
                 print(f"{exp} = {result}")
@@ -49,10 +53,12 @@ class Calculator:
         :return:
         """
         op_obj = self.operators[op]
-        while ops and ops[-1] != "(" and ((ops[-1].precedence > op_obj.precedence or
-                                          (ops[-1].precedence == op_obj.precedence and not
-                                          op_obj.from_right))):
-            self._apply_top(values, ops)
+        is_prefix = isinstance(op_obj, UnaryOperator) and op_obj.is_prefix
+        if not is_prefix:
+            while ops and ops[-1] != "(" and ((ops[-1].precedence > op_obj.precedence or
+                                              (ops[-1].precedence == op_obj.precedence and not
+                                              op_obj.from_right))):
+                self._apply_top(values, ops)
         ops.append(op_obj)
 
     def _apply_top(self, values, ops):

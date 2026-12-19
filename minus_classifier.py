@@ -1,6 +1,8 @@
 from UnaryOperator import UnaryOperator
 from UnaryOperators import SignMinus, UnaryMinus
 from BinaryOperators import Subtraction
+
+
 class MinusClassifier:
     def __init__(self, operators):
         self.operators = operators

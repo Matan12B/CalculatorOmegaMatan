@@ -32,7 +32,7 @@ class Tilde(UnaryOperator):
 
 class UnaryMinus(UnaryOperator):
     symbol: str = "u-"
-    precedence: int = 6
+    precedence: int = 2
     is_prefix: bool = True
     can_repeat: bool = True
 

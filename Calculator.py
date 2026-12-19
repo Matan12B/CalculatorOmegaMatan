@@ -18,6 +18,7 @@ class Calculator:
             exp = input("Enter expression: ")
             try:
                 parsed_exp = self.parser.parse(exp)
+                parsed_exp = self.minus_classifier.classify(parsed_exp)
                 self.calc_validator.validate(parsed_exp)
                 result = self.calculate_exp(parsed_exp)
                 print(f"{exp} = {result}")

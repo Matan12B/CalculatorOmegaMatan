@@ -25,11 +25,15 @@ class ParenthesesError(ExpressionSyntaxError):
 class CalculationError(CalculatorException):
     """Raised when a calculation results in an undefined value."""
 
+class DigitSumError(CalculationError):
+    """Raised when the digit sum operator is used incorrectly."""
+
 class DivisionByZeroError(CalculationError):   # 2/0, 5%0
     """Raised when division by zero is attempted."""
 
 class FactorialError(CalculationError):  # (-3)!, 2.5!
     """Raised when factorial is attempted on a non-integer or negative number."""
+
 
 class NonRealResultError(CalculationError): # (-8)^0.5
     """Raised when a calculation results in a non-real number."""

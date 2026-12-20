@@ -4,6 +4,7 @@ from parser import Parser
 from BinaryOperators import ALL as BINARY_OPERATORS
 from UnaryOperators import ALL as UNARY_OPERATORS
 from minus_classifier import MinusClassifier
+from exceptions import CalculatorException
 
 
 class Calculator:
@@ -15,20 +16,20 @@ class Calculator:
 
     def main(self) -> None:
         while True:
-            exp = input("Enter expression: ")
             try:
+                exp = input("Enter expression: ")
                 parsed_exp = self.parser.parse(exp)
                 parsed_exp = self.minus_classifier.classify(parsed_exp)
                 self.calc_validator.validate(parsed_exp)
-                result = self.calculate_exp(parsed_exp)
-                print(f"{exp} = {result}")
-            except Exception as e:
-                print(f"Error: {e}")
-                continue
-
-            except ValueError as e:
-                print(f"Error: {e}")
-
+                result = round(self.calculate_exp(parsed_exp), 10)
+                result = result if int(result) != result else int(result)
+                display = "".join(exp.split())
+                print(f"{display} = {result}")
+            except CalculatorException as e:
+                print(f"Calculator Error: {e}")
+            except (EOFError, KeyboardInterrupt):
+                print("\nBye")
+                break
 
     def _handle_close_paren(self, values, ops):
         """

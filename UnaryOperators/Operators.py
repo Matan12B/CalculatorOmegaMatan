@@ -1,5 +1,5 @@
 from UnaryOperator import UnaryOperator
-from exceptions import FactorialError
+from exceptions import FactorialError, DigitSumError
 
 
 class Factorial(UnaryOperator):
@@ -49,3 +49,19 @@ class SignMinus(UnaryOperator):
 
     def calculate(self, value: float) -> float:
         return -value
+
+
+class DigitSum(UnaryOperator):
+    symbol: str = "#"
+    precedence: int = 6
+    is_prefix: bool = False
+    can_repeat: bool = True
+
+    def calculate(self, value: float) -> float:
+        if "e" in str(value):
+            raise DigitSumError("Digit sum is not defined for numbers in scientific notation.")
+        ret = 0
+        temp = str(round(abs(value), 10)).replace(".", "")
+        for digit in temp:
+            ret += int(digit)
+        return ret

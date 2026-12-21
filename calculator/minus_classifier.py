@@ -1,3 +1,4 @@
+from calculator.constants import OPEN_PAREN, CLOSE_PAREN
 from calculator.operators.unary import UnaryOperator
 from calculator.operators import SignMinus, UnaryMinus, Subtraction
 
@@ -26,7 +27,7 @@ class MinusClassifier:
         :param prev_token: previous token
         :return: the current minus type
         """
-        if prev_token in (None, "(", UnaryMinus.symbol):
+        if prev_token in (None, OPEN_PAREN, UnaryMinus.symbol):
             return UnaryMinus.symbol
         elif self._ends_operand(prev_token):
             return Subtraction.symbol
@@ -39,7 +40,7 @@ class MinusClassifier:
         :param prev_token: previous token
         :return: True if the token ends an operand, False otherwise.
         """
-        if isinstance(prev_token, (int, float)) or prev_token == ")":
+        if isinstance(prev_token, (int, float)) or prev_token == CLOSE_PAREN:
             return True
         operator = self.operators.get(prev_token)
         return isinstance(operator, UnaryOperator) and not operator.is_prefix

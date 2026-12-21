@@ -1,3 +1,4 @@
+from calculator.constants import ROUNDING_DIGITS
 from calculator.exceptions import FactorialError, DigitSumError, ResultTooLargeError
 from abc import abstractmethod
 from calculator.operators.base_operator import Operator
@@ -8,8 +9,18 @@ class UnaryOperator(Operator):
     can_repeat: bool = True
     is_sign: bool = False
 
+    @property
+    def operand_before(self) -> bool:
+        # postfix needs an operand before it prefix doesn't
+        return not self.is_prefix
+
+    @property
+    def operand_after(self) -> bool:
+        # prefix needs an operand after it postfix doesn't
+        return self.is_prefix
+
     @abstractmethod
-    def calculate(self, operand: int) -> int:
+    def calculate(self, operand: int) -> float:
         pass
 
 
@@ -17,7 +28,7 @@ class Factorial(UnaryOperator):
     symbol: str = "!"
     precedence: int = 6
     is_prefix: bool = False
-    can_repeat: bool = False
+    can_repeat: bool = True
     # largest n that n! fits in a float
     MAX_VALUE: int = 170
 
@@ -74,7 +85,7 @@ class DigitSum(UnaryOperator):
         if "e" in str(value):
             raise DigitSumError("Digit sum is not defined for numbers in scientific notation.")
         ret = 0
-        temp = str(round(abs(value), 10)).replace(".", "")
+        temp = str(round(abs(value), ROUNDING_DIGITS)).replace(".", "")
         for digit in temp:
             ret += int(digit)
         return ret

@@ -21,6 +21,8 @@ class MissingOperandError(ExpressionSyntaxError):
 class ParenthesesError(ExpressionSyntaxError):
     """Raised when there is a problem with parentheses."""
 
+class OperatorPlacementError(ExpressionSyntaxError):
+    """raised when an operator placement is wrong"""
 # math: valid syntax, undefined result
 class CalculationError(CalculatorException):
     """Raised when a calculation results in an undefined value."""

@@ -1,8 +1,7 @@
 import validator
 from UnaryOperator import UnaryOperator
 from parser import Parser
-from BinaryOperators import ALL as BINARY_OPERATORS
-from UnaryOperators import ALL as UNARY_OPERATORS
+from operators import ALL as OPERATORS
 from minus_classifier import MinusClassifier
 from exceptions import CalculatorException, ResultTooLargeError
 
@@ -11,7 +10,7 @@ MAX_RESULT = 1.7976931348623157e308
 
 class Calculator:
     def __init__(self):
-        self.operators = {cls.symbol: cls() for cls in BINARY_OPERATORS + UNARY_OPERATORS}
+        self.operators = {cls.symbol: cls() for cls in OPERATORS}
         self.calc_validator = validator.Validator(self.operators)
         self.parser = Parser(self.operators)
         self.minus_classifier = MinusClassifier(self.operators)

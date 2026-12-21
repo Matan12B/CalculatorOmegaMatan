@@ -1,6 +1,5 @@
 from UnaryOperator import UnaryOperator
-from UnaryOperators import SignMinus, UnaryMinus
-from BinaryOperators import Subtraction
+from operators import SignMinus, UnaryMinus, Subtraction
 
 
 class MinusClassifier:

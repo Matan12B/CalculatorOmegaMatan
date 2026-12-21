@@ -1,5 +1,16 @@
-from UnaryOperator import UnaryOperator
-from exceptions import FactorialError, DigitSumError, ResultTooLargeError
+from calculator.exceptions import FactorialError, DigitSumError, ResultTooLargeError
+from abc import abstractmethod
+from calculator.operators.base_operator import Operator
+
+
+class UnaryOperator(Operator):
+    is_prefix: bool
+    can_repeat: bool = True
+    is_sign: bool = False
+
+    @abstractmethod
+    def calculate(self, operand: int) -> int:
+        pass
 
 
 class Factorial(UnaryOperator):

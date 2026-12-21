@@ -108,7 +108,3 @@ class Calculator:
             self._apply_top(values, ops)
         return values[0]
 
-
-if __name__ == "__main__":
-    calculator = Calculator()
-    calculator.main()

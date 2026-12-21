@@ -1,7 +1,7 @@
 import abc
 from abc import abstractmethod
 
-from Operator import Operator
+from calculator.Operator import Operator
 
 
 class BinaryOperator(Operator):

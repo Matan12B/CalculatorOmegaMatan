@@ -1,9 +1,9 @@
-import validator
-from UnaryOperator import UnaryOperator
-from parser import Parser
-from operators import ALL as OPERATORS
-from minus_classifier import MinusClassifier
-from exceptions import CalculatorException, ResultTooLargeError
+from calculator import validator
+from calculator.UnaryOperator import UnaryOperator
+from calculator.parser import Parser
+from calculator.operators import ALL as OPERATORS
+from calculator.minus_classifier import MinusClassifier
+from calculator.exceptions import CalculatorException, ResultTooLargeError
 
 # largest float
 MAX_RESULT = 1.7976931348623157e308

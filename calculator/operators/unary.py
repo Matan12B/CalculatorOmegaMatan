@@ -1,5 +1,5 @@
-from UnaryOperator import UnaryOperator
-from exceptions import FactorialError, DigitSumError, ResultTooLargeError
+from calculator.UnaryOperator import UnaryOperator
+from calculator.exceptions import FactorialError, DigitSumError, ResultTooLargeError
 
 
 class Factorial(UnaryOperator):

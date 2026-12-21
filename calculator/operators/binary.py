@@ -1,5 +1,5 @@
-from BinaryOperator import BinaryOperator
-from exceptions import DivisionByZeroError, NonRealResultError
+from calculator.BinaryOperator import BinaryOperator
+from calculator.exceptions import DivisionByZeroError, NonRealResultError
 
 
 class Addition(BinaryOperator):

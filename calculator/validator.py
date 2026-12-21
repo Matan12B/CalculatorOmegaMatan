@@ -1,5 +1,5 @@
-from exceptions import ParenthesesError, MissingOperandError, OperatorPlacementError
-from UnaryOperator import UnaryOperator
+from calculator.exceptions import ParenthesesError, MissingOperandError, OperatorPlacementError
+from calculator.UnaryOperator import UnaryOperator
 
 
 class Validator:

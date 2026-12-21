@@ -1,3 +1,4 @@
+from calculator.constants import OPEN_PAREN, CLOSE_PAREN
 from calculator.exceptions import ResultTooLargeError
 from calculator.operators.unary import UnaryOperator
 
@@ -45,9 +46,9 @@ class Evaluator:
         for token in exp:
             if isinstance(token, (int, float)):
                 self.values.append(token)
-            elif token == "(":
+            elif token == OPEN_PAREN:
                 self.operators_stack.append(token)
-            elif token == ")":
+            elif token == CLOSE_PAREN:
                 self._handle_close_paren()
             else:
                 self._handle_operator(token)
@@ -60,7 +61,7 @@ class Evaluator:
         applies operators until the matching '(' and removes it from the stack.
         :return: None
         """
-        while self.operators_stack and self.operators_stack[-1] != "(":
+        while self.operators_stack and self.operators_stack[-1] != OPEN_PAREN:
             self._apply_top()
         self.operators_stack.pop()
 
@@ -73,9 +74,8 @@ class Evaluator:
         :return:
         """
         op_obj = self.operators[op]
-        is_prefix = isinstance(op_obj, UnaryOperator) and op_obj.is_prefix
-        if not is_prefix:
-            while (self.operators_stack and self.operators_stack[-1] != "(" and
+        if op_obj.operand_before:
+            while (self.operators_stack and self.operators_stack[-1] != OPEN_PAREN and
                    self.operators_stack[-1].precedence >= op_obj.precedence):
                 self._apply_top()
         self.operators_stack.append(op_obj)

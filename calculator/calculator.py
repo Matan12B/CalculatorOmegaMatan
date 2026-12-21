@@ -1,3 +1,4 @@
+from calculator.constants import ROUNDING_DIGITS
 from calculator import validator
 from calculator.evaluator import Evaluator
 from calculator.parser import Parser
@@ -5,7 +6,6 @@ from calculator.operators import ALL as OPERATORS
 from calculator.minus_classifier import MinusClassifier
 from calculator.exceptions import CalculatorException
 
-ROUND_NUMBER = 10
 
 class Calculator:
     def __init__(self):
@@ -21,7 +21,7 @@ class Calculator:
         :param result:
         :return:
         """
-        result = round(result, ROUND_NUMBER)
+        result = round(result, ROUNDING_DIGITS)
         return result if int(result) != result else int(result)
 
 

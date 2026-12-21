@@ -1,3 +1,4 @@
+from calculator.constants import OPEN_PAREN, CLOSE_PAREN
 from calculator.exceptions import InvalidNumberError, InvalidCharacterError
 
 
@@ -76,6 +77,6 @@ class Parser:
         :return: None
         """
         for char in exp:
-            if char not in self.NUMBER_CHARS and char not in self.operators and char not in "()":
+            if char not in self.NUMBER_CHARS and char not in self.operators and char not in (OPEN_PAREN, CLOSE_PAREN):
                 raise InvalidCharacterError(char)
 

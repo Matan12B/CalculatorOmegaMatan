@@ -1,3 +1,4 @@
+from calculator.constants import OPEN_PAREN, CLOSE_PAREN
 from calculator.exceptions import ParenthesesError, MissingOperandError, OperatorPlacementError
 from calculator.operators.unary import UnaryOperator
 
@@ -23,9 +24,9 @@ class Validator:
         for token in expression:
             if isinstance(token, (int, float)):
                 self._check_number()
-            elif token == "(":
+            elif token == OPEN_PAREN:
                 self._check_open_paren()
-            elif token == ")":
+            elif token == CLOSE_PAREN:
                 self._check_close_paren()
             elif token in self.operators:
                 self._check_operator(token)

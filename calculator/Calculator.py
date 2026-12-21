@@ -1,5 +1,5 @@
 from calculator import validator
-from calculator.UnaryOperator import UnaryOperator
+from calculator.operators.unary import UnaryOperator
 from calculator.parser import Parser
 from calculator.operators import ALL as OPERATORS
 from calculator.minus_classifier import MinusClassifier

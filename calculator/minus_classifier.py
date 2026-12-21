@@ -1,4 +1,4 @@
-from calculator.UnaryOperator import UnaryOperator
+from calculator.operators.unary import UnaryOperator
 from calculator.operators import SignMinus, UnaryMinus, Subtraction
 
 

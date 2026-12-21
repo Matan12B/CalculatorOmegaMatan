@@ -30,25 +30,23 @@ class Tilde(UnaryOperator):
         return -value
 
 
-class UnaryMinus(UnaryOperator):
+class Minus(UnaryOperator):
+    is_prefix: bool = True
+    can_repeat: bool = True
+    is_sign: bool = True
+    def calculate(self, value: float) -> float:
+        return -value
+
+
+class UnaryMinus(Minus):
     symbol: str = "u-"
     precedence: int = 2
-    is_prefix: bool = True
-    can_repeat: bool = True
-
-    def calculate(self, value: float) -> float:
-        return -value
 
 
-
-class SignMinus(UnaryOperator):
+class SignMinus(Minus):
     symbol: str = "s-"
     precedence: int = 7
-    is_prefix: bool = True
-    can_repeat: bool = True
 
-    def calculate(self, value: float) -> float:
-        return -value
 
 
 class DigitSum(UnaryOperator):

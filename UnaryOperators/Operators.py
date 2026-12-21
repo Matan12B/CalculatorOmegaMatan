@@ -1,5 +1,5 @@
 from UnaryOperator import UnaryOperator
-from exceptions import FactorialError, DigitSumError
+from exceptions import FactorialError, DigitSumError, ResultTooLargeError
 
 
 class Factorial(UnaryOperator):
@@ -7,10 +7,14 @@ class Factorial(UnaryOperator):
     precedence: int = 6
     is_prefix: bool = False
     can_repeat: bool = False
+    # largest n that n! fits in a float
+    MAX_VALUE: int = 170
 
     def calculate(self, value: int) -> int:
         if value < 0 or value != int(value):
             raise FactorialError("Factorial is not defined for negative numbers or non-integers.")
+        elif value > self.MAX_VALUE:
+            raise ResultTooLargeError(f"Factorial is only supported up to {self.MAX_VALUE}.")
         elif value == 0 or value == 1:
             return 1
         else:

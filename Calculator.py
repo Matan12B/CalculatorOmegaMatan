@@ -4,8 +4,10 @@ from parser import Parser
 from BinaryOperators import ALL as BINARY_OPERATORS
 from UnaryOperators import ALL as UNARY_OPERATORS
 from minus_classifier import MinusClassifier
-from exceptions import CalculatorException
+from exceptions import CalculatorException, ResultTooLargeError
 
+# largest float
+MAX_RESULT = 1.7976931348623157e308
 
 class Calculator:
     def __init__(self):
@@ -69,14 +71,19 @@ class Calculator:
         :param ops:
         :return:
         """
-        if isinstance(ops[-1], UnaryOperator):
-            operand = values.pop()
-            values.append(ops.pop().calculate(operand))
-        else:
-            right = values.pop()
-            left = values.pop()
-            op = ops.pop()
-            values.append(op.calculate(left, right))
+        op = ops.pop()
+        try:
+            if isinstance(op, UnaryOperator):
+                result = op.calculate(values.pop())
+            else:
+                right = values.pop()
+                left = values.pop()
+                result = op.calculate(left, right)
+        except OverflowError:
+            raise ResultTooLargeError("Result is too large.")
+        if abs(result) > MAX_RESULT:
+            raise ResultTooLargeError("Result is too large.")
+        values.append(result)
 
     def calculate_exp(self, exp: list) -> float:
         """

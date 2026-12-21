@@ -1,5 +1,5 @@
 from BinaryOperator import BinaryOperator
-from exceptions import DivisionByZeroError
+from exceptions import DivisionByZeroError, NonRealResultError
 
 
 class Addition(BinaryOperator):
@@ -40,16 +40,21 @@ class Power(BinaryOperator):
     precedence: int = 3
 
     def calculate(self, left, right):
-        return left ** right
+        if left < 0 and right != int(right):
+            raise NonRealResultError("Result is not real.")
+        elif left == 0 and right < 0:
+            raise DivisionByZeroError("Cannot divide by zero.")
+        else:
+            return left ** right
 
 
-class Module(BinaryOperator):
+class Modulo(BinaryOperator):
     symbol: str = "%"
     precedence: int = 4
 
     def calculate(self, left, right):
         if right == 0:
-            raise DivisionByZeroError("using module by zero is not allowed.")
+            raise DivisionByZeroError("Cannot calculate modulo by zero.")
         return left % right
 
 class Max(BinaryOperator):

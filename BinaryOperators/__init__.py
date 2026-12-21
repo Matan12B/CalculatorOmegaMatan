@@ -1,5 +1,5 @@
 from BinaryOperators.operators import (
-    Addition, Subtraction, Multiplication, Division, Power, Module, Max, Min, Average,
+    Addition, Subtraction, Multiplication, Division, Power, Modulo, Max, Min, Average,
 )
 
-ALL = [Division, Power, Module, Max, Min, Addition, Subtraction, Multiplication, Average]
+ALL = [Division, Power, Modulo, Max, Min, Addition, Subtraction, Multiplication, Average]

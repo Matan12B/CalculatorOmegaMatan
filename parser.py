@@ -33,7 +33,7 @@ class Parser:
                 saw_space = True
                 continue
             if saw_space and prev and prev in digits and char in digits:
-                raise InvalidNumberError("Whitespaces can't split a number")
+                raise InvalidNumberError("Whitespaces can't split a number.")
             prev = char
             saw_space = False
 
@@ -65,7 +65,7 @@ class Parser:
             num += exp[i]
             i += 1
         if num.count(".") > 1 or num == ".":
-            raise InvalidNumberError(f"invalid number '{num}'")
+            raise InvalidNumberError(f"Invalid number '{num}'.")
         ret = float(num) if "." in num else int(num)
         return ret, i
 

@@ -5,6 +5,7 @@ from calculator.operators import ALL as OPERATORS
 from calculator.minus_classifier import MinusClassifier
 from calculator.exceptions import CalculatorException
 
+ROUND_NUMBER = 10
 
 class Calculator:
     def __init__(self):
@@ -14,6 +15,26 @@ class Calculator:
         self.minus_classifier = MinusClassifier(self.operators)
         self.evaluator = Evaluator(self.operators)
 
+    def _format_result(self, result):
+        """
+        format the result
+        :param result:
+        :return:
+        """
+        result = round(result, ROUND_NUMBER)
+        return result if int(result) != result else int(result)
+
+
+    def _display_answer(self, expression, result):
+        """
+        print the final expression in the format exp = result
+        :param expression:
+        :param result:
+        :return:
+        """
+        display = "".join(expression.split())
+        print(f"{display} = {result}")
+
     def main(self):
         while True:
             try:
@@ -21,10 +42,8 @@ class Calculator:
                 parsed_exp = self.parser.parse(exp)
                 parsed_exp = self.minus_classifier.classify(parsed_exp)
                 self.calc_validator.validate(parsed_exp)
-                result = round(self.evaluator.calculate_exp(parsed_exp), 10)
-                result = result if int(result) != result else int(result)
-                display = "".join(exp.split())
-                print(f"{display} = {result}")
+                result = self._format_result(self.evaluator.calculate_exp(parsed_exp))
+                self._display_answer(exp, result)
             except CalculatorException as e:
                 print(f"Calculator Error: {e}")
             except (EOFError, KeyboardInterrupt):

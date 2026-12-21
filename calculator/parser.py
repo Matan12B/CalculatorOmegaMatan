@@ -2,6 +2,8 @@ from calculator.exceptions import InvalidNumberError, InvalidCharacterError
 
 
 class Parser:
+    NUMBER_CHARS = "0123456789."
+
     def __init__(self, operators: dict):
         self.operators = operators
 
@@ -26,13 +28,11 @@ class Parser:
         """
         prev = ""
         saw_space = False
-        # digits that build a number . for floats
-        digits = "0123456789."
         for char in exp:
             if char.isspace():
                 saw_space = True
                 continue
-            if saw_space and prev and prev in digits and char in digits:
+            if saw_space and prev and prev in self.NUMBER_CHARS and char in self.NUMBER_CHARS:
                 raise InvalidNumberError("Whitespaces can't split a number.")
             prev = char
             saw_space = False
@@ -46,7 +46,7 @@ class Parser:
         parsed_exp = []
         i = 0
         while i < len(exp):
-            if exp[i].isdigit() or exp[i] == ".":
+            if exp[i] in self.NUMBER_CHARS:
                 num, i = self._build_number(exp, i)
                 parsed_exp.append(num)
             else:
@@ -61,7 +61,7 @@ class Parser:
         :param i: The starting index.
         :return: A tuple containing the number (float or int) and the new index."""
         num = ""
-        while i < len(exp) and (exp[i].isdigit() or exp[i] == "."):
+        while i < len(exp) and exp[i] in self.NUMBER_CHARS:
             num += exp[i]
             i += 1
         if num.count(".") > 1 or num == ".":
@@ -76,6 +76,6 @@ class Parser:
         :return: None
         """
         for char in exp:
-            if not char.isdigit() and char not in self.operators and char not in ["(", ")"] and not char == ".":
+            if char not in self.NUMBER_CHARS and char not in self.operators and char not in "()":
                 raise InvalidCharacterError(char)
 

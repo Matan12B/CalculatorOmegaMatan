@@ -3,67 +3,97 @@ from calculator.operators.unary import UnaryOperator
 
 
 class Validator:
-    """Validates mathematical expressions for syntax and character correctness."""
-
     def __init__(self, operators: dict):
         self.operators = operators
+        # True when the next token must be an operand (number ( or prefix)
+        self.operand_next = True
+        # parentheses depth
+        self.depth = 0
+        self.prev_token = None
 
-    def validate(self, expression: list):
-        """Validates the expression for syntax and character correctness."""
-        self._validate_logical_structure(expression)
-
-    def _validate_logical_structure(self, expression: list):
+    def validate(self, expression: list) -> None:
         """
-        validates the expression for syntax and logic correctness.
-        :param expression: list of tokens (numbers, operators, parentheses)
-        :return: True if the expression is valid, raises an exception otherwise.
+        validates the expression for syntax and logic
+        :param expression: list of tokens (numbers operators parentheses)
+        :return: None or raises an exception if the expression is invalid
         """
-        operand_next = True # Expecting an operand first
-        depth = 0 # Track parentheses depth
-        prev_token = None
+        self.operand_next = True
+        self.depth = 0
+        self.prev_token = None
         for token in expression:
             if isinstance(token, (int, float)):
-                if not operand_next:
-                    raise MissingOperandError("Unexpected number found.")
-                operand_next = False
-            elif token == '(':
-                if not operand_next:
-                    raise MissingOperandError("Unexpected '(' found.")
-                depth += 1
-                operand_next = True
-            elif token == ')':
-                if operand_next:
-                    raise MissingOperandError("Unexpected ')' found.")
-                depth -= 1
-                if depth < 0:
-                    raise ParenthesesError("Unmatched closing parenthesis found.")
-                operand_next = False
-
+                self._check_number()
+            elif token == "(":
+                self._check_open_paren()
+            elif token == ")":
+                self._check_close_paren()
             elif token in self.operators:
-                op = self.operators[token]
-                operator_is_unary = isinstance(op, UnaryOperator)
-                prev_op = self.operators.get(prev_token)
-                if isinstance(prev_op, UnaryOperator) and prev_op.is_sign and op is not prev_op:
-                    raise OperatorPlacementError(f"'{token}' can't come after a minus sign.")
+                self._check_operator(token)
+            self.prev_token = token
 
-                elif operator_is_unary and not op.can_repeat and prev_token == token:
-                    raise OperatorPlacementError(f"'{token}' can't be repeated.")
-
-                elif operator_is_unary and op.is_prefix:
-                    if not operand_next:
-                        raise MissingOperandError(f"Unexpected unary prefix operator '{token}' found.")
-
-                elif operator_is_unary:
-                    if operand_next:
-                        raise MissingOperandError(f"Unexpected unary postfix operator '{token}' found.")
-                #binary operator
-                else:
-                    if operand_next:
-                        raise MissingOperandError(f"Unexpected binary operator '{token}' found.")
-                    operand_next = True
-            prev_token = token
-
-        if operand_next:
+        if self.operand_next:
             raise MissingOperandError("Expression is incomplete.")
-        if depth != 0:
+        if self.depth != 0:
             raise ParenthesesError("Unmatched opening parenthesis found.")
+
+    def _check_number(self) -> None:
+        """
+        checks that a number appears where an operand is expected.
+        :return: None
+        """
+        if not self.operand_next:
+            raise MissingOperandError("Unexpected number found.")
+        self.operand_next = False
+
+    def _check_open_paren(self) -> None:
+        """
+        checks that ( appears where an operand is expected.
+        :return: None
+        """
+        if not self.operand_next:
+            raise MissingOperandError("Unexpected '(' found.")
+        self.depth += 1
+
+    def _check_close_paren(self) -> None:
+        """
+        checks that ) closes a complete operand and has a matching (
+        :return: None
+        """
+        if self.operand_next:
+            raise MissingOperandError("Unexpected ')' found.")
+        self.depth -= 1
+        if self.depth < 0:
+            raise ParenthesesError("Unmatched closing parenthesis found.")
+
+    def _check_operator(self, token: str) -> None:
+        """
+        checks the operator rules and its position in the expression.
+        :param token: operator symbol
+        :return: None
+        """
+        op = self.operators[token]
+        self._check_after_minus_sign(op)
+        self._check_repeat(op)
+        if op.operand_before == self.operand_next:
+            raise MissingOperandError(f"Unexpected operator '{token}' found.")
+        self.operand_next = op.operand_after
+
+    def _check_after_minus_sign(self, op) -> None:
+        """
+        checks that only the same minus comes after a minus sign
+        :param op: current operator object
+        :return: None
+        """
+        prev_op = self.operators.get(self.prev_token)
+        if isinstance(prev_op, UnaryOperator) and prev_op.is_sign and op is not prev_op:
+            raise OperatorPlacementError(f"'{op.symbol}' can't come after a minus sign.")
+
+    def _check_repeat(self, op) -> None:
+        """
+        checks that an operator that can't repeat doesn't come twice in a row
+        :param op: operator object
+        :return: None
+        """
+        prev_op = self.operators.get(self.prev_token)
+        if isinstance(op, UnaryOperator) and not op.can_repeat and op is prev_op:
+            raise OperatorPlacementError(f"'{op.symbol}' can't be repeated.")

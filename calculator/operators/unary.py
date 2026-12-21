@@ -8,8 +8,18 @@ class UnaryOperator(Operator):
     can_repeat: bool = True
     is_sign: bool = False
 
+    @property
+    def operand_before(self) -> bool:
+        # postfix needs an operand before it prefix doesn't
+        return not self.is_prefix
+
+    @property
+    def operand_after(self) -> bool:
+        # prefix needs an operand after it postfix doesn't
+        return self.is_prefix
+
     @abstractmethod
-    def calculate(self, operand: int) -> int:
+    def calculate(self, operand: int) -> float:
         pass
 
 

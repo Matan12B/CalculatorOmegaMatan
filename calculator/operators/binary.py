@@ -4,9 +4,11 @@ from calculator.operators.base_operator import Operator
 
 
 class BinaryOperator(Operator):
+    operand_before: bool = True
+    operand_after: bool = True
 
     @abstractmethod
-    def calculate(self, a, b):
+    def calculate(self, left, right):
         pass
 
 

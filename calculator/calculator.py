@@ -35,10 +35,10 @@ class Calculator:
         display = "".join(expression.split())
         print(f"{display} = {result}")
 
-    def _evaluate(self, exp: str) -> float:
+    def evaluate(self, exp: str) -> float:
         """
         evaluate the given expression
-        :param exp: given expression as str
+        :param exp: str
         :return: result as int or float
         """
         parsed_exp = self.parser.parse(exp)
@@ -50,11 +50,10 @@ class Calculator:
         while True:
             try:
                 exp = input("Enter expression: ")
-                result = self._evaluate(exp)
+                result = self.evaluate(exp)
                 self._display_answer(exp, result)
             except CalculatorException as e:
                 print(f"Calculator Error: {e}")
             except (EOFError, KeyboardInterrupt):
                 print("\nBye")
                 break
-

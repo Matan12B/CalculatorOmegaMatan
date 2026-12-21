@@ -47,7 +47,7 @@ class Validator:
                     raise OperatorPlacementError(f"'{token}' cant come after a minus sign")
 
                 elif operator_is_unary and not op.can_repeat and prev_token == token:
-                    raise OperatorPlacementError(f"{token} cant be repeated")
+                    raise OperatorPlacementError(f"'{token}' cant be repeated")
 
                 elif operator_is_unary and op.is_prefix:
                     if not operand_next:

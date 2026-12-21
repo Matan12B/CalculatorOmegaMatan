@@ -14,7 +14,7 @@ class Factorial(UnaryOperator):
         if value < 0 or value != int(value):
             raise FactorialError("Factorial is not defined for negative numbers or non-integers.")
         elif value > self.MAX_VALUE:
-            raise ResultTooLargeError(f"Factorial is only supported up to {self.MAX_VALUE}")
+            raise ResultTooLargeError(f"Factorial is only supported up to {self.MAX_VALUE}.")
         elif value == 0 or value == 1:
             return 1
         else:

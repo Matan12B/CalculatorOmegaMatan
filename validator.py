@@ -44,10 +44,10 @@ class Validator:
                 operator_is_unary = isinstance(op, UnaryOperator)
                 prev_op = self.operators.get(prev_token)
                 if isinstance(prev_op, UnaryOperator) and prev_op.is_sign and op is not prev_op:
-                    raise OperatorPlacementError(f"'{token}' can't come after a minus sign")
+                    raise OperatorPlacementError(f"'{token}' can't come after a minus sign.")
 
                 elif operator_is_unary and not op.can_repeat and prev_token == token:
-                    raise OperatorPlacementError(f"'{token}' can't be repeated")
+                    raise OperatorPlacementError(f"'{token}' can't be repeated.")
 
                 elif operator_is_unary and op.is_prefix:
                     if not operand_next:

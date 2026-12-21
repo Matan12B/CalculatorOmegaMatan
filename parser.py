@@ -11,9 +11,31 @@ class Parser:
         :param exp: The expression to parse.
         :return: A list containing the parsed numbers and operators.
         """
+        self._check_spaces_in_numbers(exp)
         exp = "".join(exp.split())
         self._check_characters(exp)
         return self._tokenize(exp)
+
+    def _check_spaces_in_numbers(self, exp: str):
+        """
+        check if numbers in expression have spaces
+        for example: '2 3'
+        raises InvalidNumberError
+        :param exp: str of exp to check
+        :return: None
+        """
+        prev = ""
+        saw_space = False
+        # digits that build a number . for floats
+        digits = "0123456789."
+        for char in exp:
+            if char.isspace():
+                saw_space = True
+                continue
+            if saw_space and prev and prev in digits and char in digits:
+                raise InvalidNumberError("Whitespaces can't split a number")
+            prev = char
+            saw_space = False
 
     def _tokenize(self, exp: str) -> list:
         """

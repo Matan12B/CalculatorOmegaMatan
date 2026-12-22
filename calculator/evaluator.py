@@ -17,7 +17,7 @@ class Evaluator:
         # operator objects stack
         self.operators_stack = []
 
-    def _apply_top(self):
+    def _apply_top_operator(self):
         """
         applies the top operator in the stack to the top two values or top value
         if the operator is unary.
@@ -37,7 +37,7 @@ class Evaluator:
             raise ResultTooLargeError("Result is too large.")
         self.values.append(result)
 
-    def calculate_exp(self, exp: list) -> float:
+    def calculate_expression(self, exp: list) -> float:
         """
         calculates the result of the expression
         by applying the self.operators to the values in the correct order.
@@ -55,7 +55,7 @@ class Evaluator:
             else:
                 self._handle_operator(token)
         while self.operators_stack:
-            self._apply_top()
+            self._apply_top_operator()
         return self.values[0]
 
     def _handle_close_paren(self):
@@ -64,7 +64,7 @@ class Evaluator:
         :return: None
         """
         while self.operators_stack and self.operators_stack[-1] != OPEN_PAREN:
-            self._apply_top()
+            self._apply_top_operator()
         self.operators_stack.pop()
 
     def _handle_operator(self, op):
@@ -79,5 +79,5 @@ class Evaluator:
         if op_obj.operand_before:
             while (self.operators_stack and self.operators_stack[-1] != OPEN_PAREN and
                    self.operators_stack[-1].precedence >= op_obj.precedence):
-                self._apply_top()
+                self._apply_top_operator()
         self.operators_stack.append(op_obj)

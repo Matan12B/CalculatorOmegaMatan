@@ -51,6 +51,7 @@ class Division(BinaryOperator):
             raise DivisionByZeroError("Cannot divide by zero.")
         return left / right
 
+
 class Power(BinaryOperator):
     symbol: str = "^"
     precedence: int = 3
@@ -75,6 +76,7 @@ class Modulo(BinaryOperator):
             raise DivisionByZeroError("Cannot calculate modulo by zero.")
         return left % right
 
+
 class Max(BinaryOperator):
     symbol: str = "$"
     precedence: int = 5
@@ -91,6 +93,7 @@ class Min(BinaryOperator):
     def calculate(self, left, right):
         """return the min(left, right)"""
         return left if left < right else right
+
 
 class Average(BinaryOperator):
     symbol: str = "@"

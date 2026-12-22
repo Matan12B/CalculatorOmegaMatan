@@ -79,7 +79,6 @@ class SignMinus(Minus):
     precedence: int = 7
 
 
-
 class DigitSum(UnaryOperator):
     symbol: str = "#"
     precedence: int = 6

@@ -2,12 +2,13 @@ from calculator.constants import OPEN_PAREN, CLOSE_PAREN
 from calculator.exceptions import ResultTooLargeError
 from calculator.operators.unary import UnaryOperator
 
-
 # largest float
 MAX_RESULT = 1.7976931348623157e308
 
+
 class Evaluator:
     """calculate  tokenized expression"""
+
     def __init__(self, operators):
         # dict of op symbol = op obj
         self.operators = operators
@@ -80,5 +81,3 @@ class Evaluator:
                    self.operators_stack[-1].precedence >= op_obj.precedence):
                 self._apply_top()
         self.operators_stack.append(op_obj)
-
-

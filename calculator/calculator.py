@@ -8,6 +8,7 @@ from calculator.exceptions import CalculatorException
 
 class Calculator:
     """uses parser validator and evaluator to calculate an expression"""
+
     def __init__(self):
         self.operators = {cls.symbol: cls() for cls in OPERATORS}
         self.calc_validator = validator.Validator(self.operators)
@@ -22,7 +23,6 @@ class Calculator:
         :return: int or float
         """
         return result if int(result) != result else int(result)
-
 
     def _display_answer(self, expression, result):
         """

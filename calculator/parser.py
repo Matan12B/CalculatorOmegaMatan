@@ -80,4 +80,3 @@ class Parser:
         for char in exp:
             if char not in self.NUMBER_CHARS and char not in self.operators and char not in (OPEN_PAREN, CLOSE_PAREN):
                 raise InvalidCharacterError(char)
-

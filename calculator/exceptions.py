@@ -22,6 +22,10 @@ class MissingOperandError(ExpressionSyntaxError):
     """Raised when an operand is missing."""
 
 
+class MissingOperatorError(ExpressionSyntaxError):
+    """Raised when an operator is missing between two operands."""
+
+
 class ParenthesesError(ExpressionSyntaxError):
     """Raised when there is a problem with parentheses."""
 

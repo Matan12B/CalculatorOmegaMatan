@@ -1,5 +1,6 @@
 from calculator.constants import OPEN_PAREN, CLOSE_PAREN
-from calculator.exceptions import ParenthesesError, MissingOperandError, OperatorPlacementError
+from calculator.exceptions import (ParenthesesError, MissingOperandError,
+                                   OperatorPlacementError, MissingOperatorError)
 from calculator.operators.unary import UnaryOperator
 
 
@@ -34,8 +35,10 @@ class Validator:
                 self._check_operator(token)
             self.prev_token = token
 
+        if self.prev_token is None:
+            raise MissingOperandError("Expression is empty.")
         if self.operand_next:
-            raise MissingOperandError("Expression is incomplete.")
+            raise MissingOperandError("Missing number at the end of the expression.")
         if self.depth != 0:
             raise ParenthesesError("Unmatched opening parenthesis found.")
 
@@ -45,7 +48,7 @@ class Validator:
         :return: None
         """
         if not self.operand_next:
-            raise MissingOperandError("Unexpected number found.")
+            raise MissingOperatorError("Missing operator before a number.")
         self.operand_next = False
 
     def _check_open_paren(self) -> None:
@@ -54,7 +57,7 @@ class Validator:
         :return: None
         """
         if not self.operand_next:
-            raise MissingOperandError("Unexpected '(' found.")
+            raise MissingOperatorError("Missing operator before '('.")
         self.depth += 1
 
     def _check_close_paren(self) -> None:
@@ -63,7 +66,7 @@ class Validator:
         :return: None
         """
         if self.operand_next:
-            raise MissingOperandError("Unexpected ')' found.")
+            raise MissingOperandError("Missing number before ')'.")
         self.depth -= 1
         if self.depth < 0:
             raise ParenthesesError("Unmatched closing parenthesis found.")
@@ -78,7 +81,9 @@ class Validator:
         self._check_after_minus_sign(op)
         self._check_repeat(op)
         if op.operand_before == self.operand_next:
-            raise MissingOperandError(f"Unexpected operator '{token}' found.")
+            if op.operand_before:
+                raise MissingOperandError(f"Missing number before '{token}'.")
+            raise MissingOperatorError(f"Missing operator before '{token}'.")
         self.operand_next = op.operand_after
 
     def _check_after_minus_sign(self, op) -> None:

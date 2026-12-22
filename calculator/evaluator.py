@@ -13,41 +13,41 @@ class Evaluator:
         # dict of op symbol = op obj
         self.operators = operators
         # values stack (numbers)
-        self.values = []
+        self.values_stack = []
         # operator objects stack
         self.operators_stack = []
 
-    def _apply_top(self):
+    def _calculate_top_operator(self):
         """
-        applies the top operator in the stack to the top two values or top value
+        calculate the top operator in the stack to the top two values or top value
         if the operator is unary.
         :return: None
         """
         operator = self.operators_stack.pop()
         try:
             if isinstance(operator, UnaryOperator):
-                result = operator.calculate(self.values.pop())
+                result = operator.calculate(self.values_stack.pop())
             else:
-                right = self.values.pop()
-                left = self.values.pop()
+                right = self.values_stack.pop()
+                left = self.values_stack.pop()
                 result = operator.calculate(left, right)
         except OverflowError:
             raise ResultTooLargeError("Result is too large.")
         if abs(result) > MAX_RESULT:
             raise ResultTooLargeError("Result is too large.")
-        self.values.append(result)
+        self.values_stack.append(result)
 
-    def calculate_exp(self, exp: list) -> float:
+    def calculate_expression(self, exp: list) -> float:
         """
         calculates the result of the expression
         by applying the self.operators to the values in the correct order.
         :param exp: tokenized list (operators, paren and numbers)
         :return: the result of the expression as an int or float
         """
-        self.values, self.operators_stack = [], []
+        self.values_stack, self.operators_stack = [], []
         for token in exp:
             if isinstance(token, (int, float)):
-                self.values.append(token)
+                self.values_stack.append(token)
             elif token == OPEN_PAREN:
                 self.operators_stack.append(token)
             elif token == CLOSE_PAREN:
@@ -55,8 +55,8 @@ class Evaluator:
             else:
                 self._handle_operator(token)
         while self.operators_stack:
-            self._apply_top()
-        return self.values[0]
+            self._calculate_top_operator()
+        return self.values_stack[0]
 
     def _handle_close_paren(self):
         """
@@ -64,7 +64,7 @@ class Evaluator:
         :return: None
         """
         while self.operators_stack and self.operators_stack[-1] != OPEN_PAREN:
-            self._apply_top()
+            self._calculate_top_operator()
         self.operators_stack.pop()
 
     def _handle_operator(self, op):
@@ -79,5 +79,5 @@ class Evaluator:
         if op_obj.operand_before:
             while (self.operators_stack and self.operators_stack[-1] != OPEN_PAREN and
                    self.operators_stack[-1].precedence >= op_obj.precedence):
-                self._apply_top()
+                self._calculate_top_operator()
         self.operators_stack.append(op_obj)

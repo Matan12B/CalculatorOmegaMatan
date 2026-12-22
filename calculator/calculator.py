@@ -43,7 +43,7 @@ class Calculator:
         parsed_exp = self.parser.parse(exp)
         parsed_exp = self.minus_classifier.classify(parsed_exp)
         self.calc_validator.validate(parsed_exp)
-        return self._format_result(self.evaluator.calculate_exp(parsed_exp))
+        return self._format_result(self.evaluator.calculate_expression(parsed_exp))
 
     def main(self):
         """get expression from user and print the result until exit"""

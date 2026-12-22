@@ -31,12 +31,12 @@ class MinusClassifier:
         """
         if prev_token in (None, OPEN_PAREN, UnaryMinus.symbol):
             return UnaryMinus.symbol
-        elif self._ends_operand(prev_token):
+        elif self._is_ends_operand(prev_token):
             return Subtraction.symbol
         else:
             return SignMinus.symbol
 
-    def _ends_operand(self, prev_token):
+    def _is_ends_operand(self, prev_token):
         """
         Checks if the token ends an operand, meaning a minus after it is subtraction.
         :param prev_token: previous token

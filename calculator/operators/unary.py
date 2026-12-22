@@ -7,19 +7,11 @@ class UnaryOperator(Operator):
     is_prefix: bool
     can_repeat: bool = True
     is_sign: bool = False
-
-    @property
-    def operand_before(self) -> bool:
-        # postfix needs an operand before it prefix doesn't
-        return not self.is_prefix
-
-    @property
-    def operand_after(self) -> bool:
-        # prefix needs an operand after it postfix doesn't
-        return self.is_prefix
+    operand_before: bool
+    operand_after: bool
 
     @abstractmethod
-    def calculate(self, operand: int) -> float:
+    def calculate(self, value: int) -> float:
         pass
 
 
@@ -30,6 +22,8 @@ class Factorial(UnaryOperator):
     can_repeat: bool = True
     # largest n that n! fits in a float
     MAX_VALUE: int = 170
+    operand_before: bool = True
+    operand_after: bool = False
 
     def calculate(self, value: int) -> int:
         if value < 0 or value != int(value):
@@ -50,6 +44,8 @@ class Tilde(UnaryOperator):
     precedence: int = 6
     is_prefix: bool = True
     can_repeat: bool = False
+    operand_before: bool = False
+    operand_after: bool = True
 
     def calculate(self, value: float) -> float:
         return -value
@@ -59,6 +55,9 @@ class Minus(UnaryOperator):
     is_prefix: bool = True
     can_repeat: bool = True
     is_sign: bool = True
+    operand_before: bool = False
+    operand_after: bool = True
+
     def calculate(self, value: float) -> float:
         return -value
 
@@ -79,6 +78,8 @@ class DigitSum(UnaryOperator):
     precedence: int = 6
     is_prefix: bool = False
     can_repeat: bool = True
+    operand_before: bool = True
+    operand_after: bool = False
 
     def calculate(self, value: float) -> float:
         if "e" in str(value):

@@ -7,6 +7,8 @@ from calculator.exceptions import CalculatorException
 
 
 class Calculator:
+    """uses parser validator and evaluator to calculate an expression"""
+
     def __init__(self):
         self.operators = {cls.symbol: cls() for cls in OPERATORS}
         self.calc_validator = validator.Validator(self.operators)
@@ -14,21 +16,20 @@ class Calculator:
         self.minus_classifier = MinusClassifier(self.operators)
         self.evaluator = Evaluator(self.operators)
 
-    def _format_result(self, result):
+    def _format_result(self, result: float) -> float:
         """
         format the result
-        :param result:
-        :return:
+        :param result: int or float depending on the result
+        :return: int or float
         """
         return result if int(result) != result else int(result)
-
 
     def _display_answer(self, expression, result):
         """
         print the final expression in the format exp = result
-        :param expression:
-        :param result:
-        :return:
+        :param expression: the original string expression to print
+        :param result: the result of the ecpression as float or int
+        :return: None
         """
         display = "".join(expression.split())
         print(f"{display} = {result}")
@@ -45,6 +46,7 @@ class Calculator:
         return self._format_result(self.evaluator.calculate_exp(parsed_exp))
 
     def main(self):
+        """get expression from user and print the result until exit"""
         while True:
             try:
                 exp = input("Enter expression: ")

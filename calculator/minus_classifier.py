@@ -4,6 +4,8 @@ from calculator.operators import SignMinus, UnaryMinus, Subtraction
 
 
 class MinusClassifier:
+    """decide what each minus symbol actually is (sign unary or binary)"""
+
     def __init__(self, operators):
         self.operators = operators
 
@@ -44,5 +46,3 @@ class MinusClassifier:
             return True
         operator = self.operators.get(prev_token)
         return isinstance(operator, UnaryOperator) and not operator.is_prefix
-
-

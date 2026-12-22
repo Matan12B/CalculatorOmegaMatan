@@ -1,4 +1,3 @@
-from calculator.constants import ROUNDING_DIGITS
 from calculator.exceptions import FactorialError, DigitSumError, ResultTooLargeError
 from abc import abstractmethod
 from calculator.operators.base_operator import Operator
@@ -85,7 +84,7 @@ class DigitSum(UnaryOperator):
         if "e" in str(value):
             raise DigitSumError("Digit sum is not defined for numbers in scientific notation.")
         ret = 0
-        temp = str(round(abs(value), ROUNDING_DIGITS)).replace(".", "")
+        temp = str((abs(value))).replace(".", "")
         for digit in temp:
             ret += int(digit)
         return ret

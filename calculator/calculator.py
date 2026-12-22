@@ -1,4 +1,3 @@
-from calculator.constants import ROUNDING_DIGITS
 from calculator import validator
 from calculator.evaluator import Evaluator
 from calculator.parser import Parser
@@ -21,7 +20,6 @@ class Calculator:
         :param result:
         :return:
         """
-        result = round(result, ROUNDING_DIGITS)
         return result if int(result) != result else int(result)
 
 

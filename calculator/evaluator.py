@@ -17,9 +17,9 @@ class Evaluator:
         # operator objects stack
         self.operators_stack = []
 
-    def _apply_top_operator(self):
+    def _calculate_top_operator(self):
         """
-        applies the top operator in the stack to the top two values or top value
+        calculate the top operator in the stack to the top two values or top value
         if the operator is unary.
         :return: None
         """
@@ -55,7 +55,7 @@ class Evaluator:
             else:
                 self._handle_operator(token)
         while self.operators_stack:
-            self._apply_top_operator()
+            self._calculate_top_operator()
         return self.values[0]
 
     def _handle_close_paren(self):
@@ -64,7 +64,7 @@ class Evaluator:
         :return: None
         """
         while self.operators_stack and self.operators_stack[-1] != OPEN_PAREN:
-            self._apply_top_operator()
+            self._calculate_top_operator()
         self.operators_stack.pop()
 
     def _handle_operator(self, op):
@@ -79,5 +79,5 @@ class Evaluator:
         if op_obj.operand_before:
             while (self.operators_stack and self.operators_stack[-1] != OPEN_PAREN and
                    self.operators_stack[-1].precedence >= op_obj.precedence):
-                self._apply_top_operator()
+                self._calculate_top_operator()
         self.operators_stack.append(op_obj)

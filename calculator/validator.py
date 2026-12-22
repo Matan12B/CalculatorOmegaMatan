@@ -4,6 +4,7 @@ from calculator.operators.unary import UnaryOperator
 
 
 class Validator:
+    """checks tokenized list for correct logic"""
     def __init__(self, operators: dict):
         self.operators = operators
         # True when the next token must be an operand (number ( or prefix)

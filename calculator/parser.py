@@ -3,6 +3,7 @@ from calculator.exceptions import InvalidNumberError, InvalidCharacterError
 
 
 class Parser:
+    """parse a math expression as str returns a tokenized list of (numbers, operators and paren)"""
     NUMBER_CHARS = "0123456789."
 
     def __init__(self, operators: dict):

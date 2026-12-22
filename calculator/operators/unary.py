@@ -4,6 +4,7 @@ from calculator.operators.base_operator import Operator
 
 
 class UnaryOperator(Operator):
+    """base class for unary operators"""
     is_prefix: bool
     can_repeat: bool = True
     is_sign: bool = False
@@ -12,6 +13,7 @@ class UnaryOperator(Operator):
 
     @abstractmethod
     def calculate(self, value: int) -> float:
+        """calc the result each op implements it"""
         pass
 
 
@@ -26,6 +28,7 @@ class Factorial(UnaryOperator):
     operand_after: bool = False
 
     def calculate(self, value: int) -> int:
+        """calculate the factorial of value"""
         if value < 0 or value != int(value):
             raise FactorialError("Factorial is not defined for negative numbers or non-integers.")
         elif value > self.MAX_VALUE:
@@ -48,6 +51,7 @@ class Tilde(UnaryOperator):
     operand_after: bool = True
 
     def calculate(self, value: float) -> float:
+        """switch the sign of value"""
         return -value
 
 
@@ -59,15 +63,18 @@ class Minus(UnaryOperator):
     operand_after: bool = True
 
     def calculate(self, value: float) -> float:
+        """switch the sign of value"""
         return -value
 
 
 class UnaryMinus(Minus):
+    """minus at the start of an expression or after ("""
     symbol: str = "u-"
     precedence: int = 2
 
 
 class SignMinus(Minus):
+    """minus after operator"""
     symbol: str = "s-"
     precedence: int = 7
 
@@ -82,6 +89,7 @@ class DigitSum(UnaryOperator):
     operand_after: bool = False
 
     def calculate(self, value: float) -> float:
+        """sum the digits of value also works for float"""
         if "e" in str(value):
             raise DigitSumError("Digit sum is not defined for numbers in scientific notation.")
         ret = 0

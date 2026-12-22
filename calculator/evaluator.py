@@ -7,7 +7,7 @@ from calculator.operators.unary import UnaryOperator
 MAX_RESULT = 1.7976931348623157e308
 
 class Evaluator:
-
+    """calculate  tokenized expression"""
     def __init__(self, operators):
         # dict of op symbol = op obj
         self.operators = operators
@@ -18,8 +18,9 @@ class Evaluator:
 
     def _apply_top(self):
         """
-        applies the top operator in the stack to the top two values.
-        :return:
+        applies the top operator in the stack to the top two values or top value
+        if the operator is unary.
+        :return: None
         """
         operator = self.operators_stack.pop()
         try:
@@ -39,8 +40,8 @@ class Evaluator:
         """
         calculates the result of the expression
         by applying the self.operators to the values in the correct order.
-        :param exp:
-        :return:
+        :param exp: tokenized list (operators, paren and numbers)
+        :return: the result of the expression as an int or float
         """
         self.values, self.operators_stack = [], []
         for token in exp:
@@ -71,7 +72,7 @@ class Evaluator:
         if it has higher or equal precedence than the current operator,
         and then pushing the current operator onto the stack.
         :param op: operator
-        :return:
+        :return: None
         """
         op_obj = self.operators[op]
         if op_obj.operand_before:

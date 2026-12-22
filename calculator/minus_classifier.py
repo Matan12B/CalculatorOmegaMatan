@@ -4,6 +4,7 @@ from calculator.operators import SignMinus, UnaryMinus, Subtraction
 
 
 class MinusClassifier:
+    """decide what each minus symbol actually is (sign unary or binary)"""
     def __init__(self, operators):
         self.operators = operators
 

@@ -1,5 +1,5 @@
 from calculator.constants import OPEN_PAREN, CLOSE_PAREN
-from calculator.exceptions import InvalidNumberError, InvalidCharacterError
+from calculator.exceptions import InvalidNumberError, InvalidCharacterError, ResultTooLargeError
 
 
 class Parser:
@@ -68,6 +68,8 @@ class Parser:
             i += 1
         if num.count(".") > 1 or num == ".":
             raise InvalidNumberError(f"Invalid number '{num}'.")
+        if float(num) == float("inf"):
+            raise ResultTooLargeError("Number is too large.")
         ret = float(num) if "." in num else int(num)
         return ret, i
 

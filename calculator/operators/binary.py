@@ -63,6 +63,8 @@ class Power(BinaryOperator):
         elif left == 0 and right < 0:
             raise DivisionByZeroError("Cannot divide by zero.")
         else:
+            # float will raise overflow error and not freeze the program
+            float(left) ** right
             return left ** right
 
 
